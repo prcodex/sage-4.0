@@ -1,0 +1,25 @@
+# SAGE 4.0 Requirements
+# Single LanceDB Architecture
+# October 7, 2025
+
+# Core Web Framework
+flask==2.3.3
+flask-cors==4.0.0
+
+# Database
+lancedb==0.6.0
+pyarrow==14.0.0
+
+# Data Processing
+pandas==2.0.3
+numpy==1.24.3
+
+# AWS Integration
+boto3==1.28.57
+s3fs==2023.6.0
+
+# Date/Time Handling
+python-dateutil==2.8.2
+
+# HTTP Utilities
+urllib3==2.0.4
