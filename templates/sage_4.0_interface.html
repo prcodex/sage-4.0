@@ -528,16 +528,37 @@
                 <span>Twitter</span>
                 <span class="feed-count" id="twitter-count">0</span>
             </div>
-            <div class="nav-item" data-filter="goldman_sachs">
-                <span class="material-icons">business</span>
-                <span>Goldman Sachs</span>
-                <span class="feed-count" id="goldman-count">0</span>
+            
+            <!-- Feed Type Section -->
+            <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #e0e0e0;">
+                <div style="padding: 8px 26px; font-size: 12px; color: #5f6368; font-weight: 500; letter-spacing: 0.5px;">BY TYPE</div>
+                
+                <div class="nav-item" data-filter="newsfeed">
+                    <span class="material-icons">newspaper</span>
+                    <span>News Feeds</span>
+                    <span class="feed-count" id="newsfeed-count">0</span>
+                </div>
             </div>
+            <!-- Legacy Goldman Sachs filter removed - use sender filter below -->
             
             <!-- Sender Filters Section -->
             <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #e0e0e0;">
                 <div style="padding: 8px 26px; font-size: 12px; color: #5f6368; font-weight: 500; letter-spacing: 0.5px;">BY SENDER</div>
                 
+                <!-- Bloomberg filters at top (most items) -->
+                <div class="nav-item" data-filter="sender:Bloomberg News">
+                    <span style="font-size: 20px; margin-right: 18px;">📈</span>
+                    <span>Bloomberg News</span>
+                    <span class="feed-count" id="sender-bloomberg-news-count">0</span>
+                </div>
+                
+                <div class="nav-item" data-filter="sender:Bloomberg Feed">
+                    <span style="font-size: 20px; margin-right: 18px;">📡</span>
+                    <span>Bloomberg Feed</span>
+                    <span class="feed-count" id="sender-bloomberg-feed-count">0</span>
+                </div>
+                
+                <!-- Other senders -->
                 <div class="nav-item" data-filter="sender:Goldman Sachs">
                     <span style="font-size: 20px; margin-right: 18px;">🏦</span>
                     <span>Goldman Sachs</span>
@@ -550,10 +571,10 @@
                     <span class="feed-count" id="sender-rosenberg-count">0</span>
                 </div>
                 
-                <div class="nav-item" data-filter="sender:Financial Times">
-                    <span style="font-size: 20px; margin-right: 18px;">📰</span>
-                    <span>Financial Times</span>
-                    <span class="feed-count" id="sender-ft-count">0</span>
+                <div class="nav-item" data-filter="sender:Itau">
+                    <span style="font-size: 20px; margin-right: 18px;">🏦</span>
+                    <span>Itau</span>
+                    <span class="feed-count" id="sender-itau-count">0</span>
                 </div>
                 
                 <div class="nav-item" data-filter="sender:Wall Street Journal">
@@ -562,10 +583,10 @@
                     <span class="feed-count" id="sender-wsj-count">0</span>
                 </div>
                 
-                <div class="nav-item" data-filter="sender:Bloomberg">
-                    <span style="font-size: 20px; margin-right: 18px;">📈</span>
-                    <span>Bloomberg</span>
-                    <span class="feed-count" id="sender-bloomberg-count">0</span>
+                <div class="nav-item" data-filter="sender:Financial Times">
+                    <span style="font-size: 20px; margin-right: 18px;">📰</span>
+                    <span>Financial Times</span>
+                    <span class="feed-count" id="sender-ft-count">0</span>
                 </div>
                 
                 <div class="nav-item" data-filter="sender:Substack Newsletters">
@@ -751,6 +772,14 @@
                         document.getElementById('goldman-count').textContent = data.stats.goldman_count || 0;
                     }
                     
+                    // Load feed type stats
+                    const feedTypeResponse = await fetch('/api/feed-type-stats');
+                    const feedTypeStats = await feedTypeResponse.json();
+                    
+                    if (feedTypeStats) {
+                        document.getElementById('newsfeed-count').textContent = feedTypeStats['newsfeed'] || 0;
+                    }
+                    
                     // Load sender stats
                     const senderResponse = await fetch('/api/sender-stats');
                     const senderStats = await senderResponse.json();
@@ -758,9 +787,11 @@
                     if (senderStats) {
                         document.getElementById('sender-goldman-count').textContent = senderStats['Goldman Sachs'] || 0;
                         document.getElementById('sender-rosenberg-count').textContent = senderStats['Rosenberg Research'] || 0;
+                        document.getElementById('sender-itau-count').textContent = senderStats['Itau'] || 0;
                         document.getElementById('sender-ft-count').textContent = senderStats['Financial Times'] || 0;
                         document.getElementById('sender-wsj-count').textContent = senderStats['Wall Street Journal'] || 0;
-                        document.getElementById('sender-bloomberg-count').textContent = senderStats['Bloomberg'] || 0;
+                        document.getElementById('sender-bloomberg-news-count').textContent = senderStats['Bloomberg News'] || 0;
+                        document.getElementById('sender-bloomberg-feed-count').textContent = senderStats['Bloomberg Feed'] || 0;
                         document.getElementById('sender-substack-count').textContent = senderStats['Substack Newsletters'] || 0;
                         document.getElementById('sender-jpm-count').textContent = senderStats['J.P. Morgan'] || 0;
                     }
